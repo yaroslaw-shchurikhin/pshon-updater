@@ -276,3 +276,4 @@ Call `draw` inside your window on the UI thread. It never blocks. Set the colors
 - Signature checks: Windows Authenticode is not checked by the library. Use `m_verify` if you sign your binaries. macOS uses `verify_same_signer()` when your rules call it.
 - There is no delta update. Each update downloads the full package.
 - Status and error messages from the manager are English. The panel labels can be translated.
+- `updates/check_cache.json` is not keyed by repository. If one data directory is used with two different `m_source.m_repo` values, the cached release of the other repository is shown until the next check.
