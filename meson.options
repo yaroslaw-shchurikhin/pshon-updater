@@ -1,0 +1,2 @@
+option('imgui', type : 'feature', value : 'disabled', description : 'Build the optional Dear ImGui updates panel')
+option('tests', type : 'feature', value : 'auto', description : 'Build the unit tests (auto: only as the main project)')
