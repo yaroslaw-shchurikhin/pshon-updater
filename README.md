@@ -25,4 +25,4 @@ meson test -C build
 ## Users
 
 - [X36 Control](https://github.com/yaroslaw-shchurikhin/x36_control-releases) (Windows)
-- [PshonHub](https://github.com/yaroslaw-shchurikhin/PshonHub) (Windows, macOS, Linux)
+- [PshonHub](https://github.com/yaroslaw-shchurikhin/PshonHub-releases) (Windows, macOS, Linux)
