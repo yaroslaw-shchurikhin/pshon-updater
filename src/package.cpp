@@ -97,6 +97,14 @@ std::string rule_error(const package_rules_t& rules, const std::string& name, bo
   return {};
 }
 
+bool is_reserved_device_name(std::string_view part) {
+  const std::string base = detail::lower(part.substr(0, part.find('.')));
+  if (base == "con" || base == "prn" || base == "aux" || base == "nul" || base == "conin$" || base == "conout$") {
+    return true;
+  }
+  return base.size() == 4 && (base.starts_with("com") || base.starts_with("lpt")) && base[3] >= '0' && base[3] <= '9';
+}
+
 }  // namespace
 
 bool is_safe_relative_path(std::string_view name) {
@@ -113,7 +121,8 @@ bool is_safe_relative_path(std::string_view name) {
   while (pos <= name.size()) {
     const auto next = name.find('/', pos);
     const std::string_view part = name.substr(pos, next == std::string_view::npos ? std::string_view::npos : next - pos);
-    if (part.empty() || part == "." || part == "..") {
+    if (part.empty() || part == "." || part == ".." || part.back() == '.' || part.back() == ' ' ||
+        is_reserved_device_name(part)) {
       return false;
     }
     if (next == std::string_view::npos) {

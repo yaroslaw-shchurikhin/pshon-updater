@@ -183,3 +183,14 @@ TEST_CASE("package: tree archives, root folder, modes, links, AppleDouble") {
     CHECK(stage_bytes(test::gzip(hardlink), tree_rules(), ".tar.gz").m_error.find("unsupported entry") != std::string::npos);
   }
 }
+
+TEST_CASE("package: path safety") {
+  for (const char* ok : {"app.exe", "lib/libfoo.so.1", "MyApp.app/Contents/MacOS/MyApp", "console.txt", "com10.txt",
+                         "a..b"}) {
+    CHECK_MESSAGE(is_safe_relative_path(ok), ok);
+  }
+  for (const char* bad : {"", "/etc/passwd", "../x", "a/../b", "a//b", "./a", "C:x", "a\\b", "CON", "nul.txt",
+                          "dir/Aux.dll", "COM1", "lpt9.log", "trailing.", "space ", "tab\tname"}) {
+    CHECK_FALSE_MESSAGE(is_safe_relative_path(bad), bad);
+  }
+}
