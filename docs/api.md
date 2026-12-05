@@ -20,7 +20,7 @@ Thread safety: free functions are reentrant. `update_manager_t` methods are safe
 | `struct update_source_t` | `m_repo` (`owner/name`), `m_channel`, `m_api_base`, `m_download_base`, `m_label` (shown in messages). `web_url()` is the releases page |
 | `struct release_asset_t` | `m_name`, `m_url`, `m_size`, `m_sha256` (from the GitHub `digest`, lowercase hex, may be empty) |
 | `struct release_t` | `m_version`, `m_tag`, `m_name`, `m_body` (release notes), `m_html_url`, `m_published_at`, `m_prerelease`, `m_draft`, `m_assets` |
-| `host_platform_t host_platform()` | `{os, arch}` of the build target |
+| `host_platform_t host_platform()` | `{os, arch}` of the build target. `updater_config_t::m_platform` and `package_rules_t::m_platform` default to it and can be overridden |
 | `expand_asset_pattern(pattern, version, platform)` | Replaces `{version}`, `{tag}`, `{os}`, `{arch}` |
 | `find_asset(release, name)` | Exact name match. Returns `nullptr` if not found |
 | `find_checksum(sums, name)` | Reads `sha256sum` format (`<hex>  <name>` or `<hex> *<name>`) |
@@ -111,4 +111,4 @@ The helper writes `{"ok":bool,"version":"x.y.z","message":"..."}` to the `--resu
 
 ## imgui_panel.hpp
 
-`updates_panel_t::draw(manager, panel_style_t, panel_host_t)`. See [integration.md](integration.md#9-imgui-panel).
+`updates_panel_t::draw(manager, panel_style_t, panel_host_t)`. `panel_host_t::m_texts` (`panel_texts_t`) holds every label; `m_install_mode_text` replaces the install mode text. See [integration.md](integration.md#9-imgui-panel).

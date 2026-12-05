@@ -8,6 +8,7 @@
 #include <string_view>
 #include <vector>
 
+#include "pshon/updater/release.hpp"
 #include "pshon/updater/version.hpp"
 
 namespace pshon::updater {
@@ -17,6 +18,7 @@ using package_verifier_t =
 
 struct package_rules_t {
   std::string m_root;
+  host_platform_t m_platform = host_platform();
   bool m_flat = false;
   std::vector<std::string> m_allowed;
   std::vector<std::string> m_required;

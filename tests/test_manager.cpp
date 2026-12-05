@@ -221,3 +221,18 @@ TEST_CASE("manager: concurrent requests, cancellation, errors and recovery") {
     CHECK(um.launch_installer(1, false, {}) == "no update is ready to install");
   }
 }
+
+TEST_CASE("manager: platform override selects the asset name") {
+  env_t env("manager_platform");
+  const std::string name = "app-2.0.0-linux-aarch64.zip";
+  env.m_http->route(test::latest_url(), {200, test::release_json("v2.0.0", {{name, env.m_package}})});
+  env.m_http->route(test::asset_url("v2.0.0", name), {200, env.m_package});
+  env.m_config.m_asset_pattern = "app-{version}-{os}-{arch}.zip";
+  env.m_config.m_platform = {"linux", "aarch64"};
+  update_manager_t um(env.m_config);
+  um.load_state();
+  REQUIRE(um.check(true));
+  um.wait_idle();
+  const auto s = um.status();
+  CHECK_MESSAGE(s.m_state == update_state_t::ready, s.m_message);
+}

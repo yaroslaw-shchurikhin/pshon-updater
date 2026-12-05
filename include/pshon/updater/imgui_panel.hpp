@@ -19,7 +19,34 @@ struct panel_style_t {
   float m_dpi = 1.0f;
 };
 
+struct panel_texts_t {
+  std::string m_current_version = "Current version";
+  std::string m_latest_version = "Latest version";
+  std::string m_last_checked = "Last checked";
+  std::string m_never = "never";
+  std::string m_unknown = "unknown";
+  std::string m_no_releases_short = "no stable releases yet";
+  std::string m_check = "Check for Updates";
+  std::string m_checking = "Checking...";
+  std::string m_up_to_date = "Up to date";
+  std::string m_no_releases = "No stable releases are published yet";
+  std::string m_last_install = "Last install:";
+  std::string m_update_ready = "Update ready to install";
+  std::string m_update_available = "Update available";
+  std::string m_current = "Current:";
+  std::string m_latest = "Latest:";
+  std::string m_published = "Published:";
+  std::string m_release_notes = "Release Notes";
+  std::string m_cancel = "Cancel";
+  std::string m_later = "Later";
+  std::string m_view_on = "View on";
+  std::string m_download_install = "Download & Install";
+  std::string m_open_release = "Open Release";
+};
+
 struct panel_host_t {
+  panel_texts_t m_texts;
+  std::function<std::string(install_mode_t mode)> m_install_mode_text;
   bool* m_auto_update = nullptr;
   std::string m_auto_update_label;
   std::string m_auto_update_tooltip;

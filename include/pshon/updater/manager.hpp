@@ -65,6 +65,7 @@ struct updater_config_t {
   semver_t m_current;
   update_source_t m_source;
   std::string m_asset_pattern;
+  host_platform_t m_platform = host_platform();
   std::string m_checksums_asset;
   bool m_require_checksum = true;
   download_options_t m_download;

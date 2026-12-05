@@ -305,7 +305,7 @@ void update_manager_t::run_download(std::stop_token stop) {
     }
     notify();
   };
-  const std::string package_name = expand_asset_pattern(m_config.m_asset_pattern, release.m_version);
+  const std::string package_name = expand_asset_pattern(m_config.m_asset_pattern, release.m_version, m_config.m_platform);
   const release_asset_t* asset = find_asset(release, package_name);
   if (asset == nullptr) {
     finish(update_state_t::error, std::format("release {} has no {} - install it manually from {}", release.m_tag,
@@ -322,7 +322,7 @@ void update_manager_t::run_download(std::stop_token stop) {
     } else {
       download_options_t options = m_config.m_download;
       if (asset->m_sha256.empty() && !m_config.m_checksums_asset.empty()) {
-        const std::string sums_name = expand_asset_pattern(m_config.m_checksums_asset, release.m_version);
+        const std::string sums_name = expand_asset_pattern(m_config.m_checksums_asset, release.m_version, m_config.m_platform);
         if (const release_asset_t* sums = find_asset(release, sums_name)) {
           std::string error;
           if (const auto text = fetch_checksums(*client, m_config.m_source, *sums, stop, &error)) {

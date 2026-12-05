@@ -13,4 +13,5 @@ First release. Extracted from X36 Control 2.1.0 and generalized.
 - Journaled install with backup, rollback and recovery. Helper process with wait for exit, instance lock, UAC elevation on Windows and restart.
 - WinHTTP client on Windows. `http_client_i` for other platforms.
 - macOS same-signer check. PE machine and version readers.
-- Optional Dear ImGui updates panel.
+- Optional Dear ImGui updates panel with translatable labels.
+- Platform words for `{os}` and `{arch}` can be overridden per application.

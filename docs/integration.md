@@ -87,6 +87,8 @@ Your release workflow must publish assets with names that a pattern can describe
 | `{os}` | `windows`, `macos`, `linux` |
 | `{arch}` | `x86_64`, `arm64` |
 
+If your archive names use other OS or architecture words (for example `aarch64` from `uname -m`), set `updater_config_t::m_platform` and `package_rules_t::m_platform` to the words that your packaging uses.
+
 Examples: `myapp-{tag}-windows-x64.zip`, `MyApp-{version}-{os}-{arch}.zip`, `MyApp-{version}-linux-{arch}.tar.gz`.
 
 Tags must be SemVer with an optional `v` prefix: `v1.4.0`, `1.4.0`, `v2.0.0-rc.1`. Build metadata (`+abc`) is rejected.
@@ -157,7 +159,7 @@ Contract:
 - Set `m_status` to the HTTP status, `m_headers` with lowercase names (the library reads `etag`, `x-ratelimit-remaining`, `x-ratelimit-reset`), `m_timeout` on a timeout and `m_error`/`m_error_text` on a transport failure.
 - Use the system or the configured proxy.
 
-PshonHub has an adapter over Boost.Beast and OpenSSL in `src/app/update/` that you can copy.
+PshonHub has an adapter over Boost.Beast and OpenSSL (`src/update/http_client.cpp` in the PshonHub repository) that you can use as a model.
 
 ## 6. Lifecycle
 
@@ -254,6 +256,8 @@ host.m_install_now = [&] { return manager.launch_installer(pshon::updater::curre
 panel.draw(manager, style, host);
 ```
 
+Translate the panel with `host.m_texts` (`panel_texts_t`, English by default) and `host.m_install_mode_text` (a function that returns your text for each `install_mode_t`). Status and error messages from the manager (`status().m_message`, `m_stage`) are English.
+
 Call `draw` inside your window on the UI thread. It never blocks. Set the colors in `panel_style_t` to match your theme. The panel shows: current and latest version, state, progress with cancel, release notes, last install result, install mode, and the buttons that the state allows.
 
 ## 10. Test your integration
@@ -271,3 +275,4 @@ Call `draw` inside your window on the UI thread. It never blocks. Set the colors
 - Linux packages in system directories (`/usr`) are not supported.
 - Signature checks: Windows Authenticode is not checked by the library. Use `m_verify` if you sign your binaries. macOS uses `verify_same_signer()` when your rules call it.
 - There is no delta update. Each update downloads the full package.
+- Status and error messages from the manager are English. The panel labels can be translated.

@@ -161,7 +161,7 @@ stage_result_t stage_package(const fs::path& archive, const fs::path& staging, c
   if (!detail::make_dirs(staging)) {
     return fail(std::format("cannot create the staging folder (error {})", detail::last_error()));
   }
-  const std::string root = rules.m_root.empty() ? std::string{} : expand_asset_pattern(rules.m_root, expected);
+  const std::string root = rules.m_root.empty() ? std::string{} : expand_asset_pattern(rules.m_root, expected, rules.m_platform);
   std::set<std::string> seen;
   std::vector<std::string> links;
   std::string manifest_text;
